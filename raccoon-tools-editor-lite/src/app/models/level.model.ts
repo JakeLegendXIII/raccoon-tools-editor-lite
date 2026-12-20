@@ -38,7 +38,8 @@ export enum LevelType {
     Deathmatch = 0,
     Survive = 1,
     Escape = 2,
-    Boss = 3
+    Defend = 3,
+    Boss = 4
 }
 
 /**
