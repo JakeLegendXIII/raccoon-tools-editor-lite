@@ -187,6 +187,7 @@
   &.cell-enemy { background: #fd7e14; }
   &.cell-obstacle { background: #28a745; }
   &.cell-winposition { background: #dfe227; }
+  &.cell-enemygoal { background: #dc3545; }
   &.cell-startposition { background: #6a581d; border-color: #ffc107; border-style: dashed; }
   &.cell-empty { background: var(--mat-sys-surface-container-high); }
 }
@@ -377,6 +378,16 @@
     }
   }
 
+  &.cell-enemygoal {
+    background-color: #dc3545;
+    color: white;
+    border: 2px solid #a71d2a;
+
+    .cell-coordinates {
+      color: #f8d7da;
+    }
+  }
+
   &.cell-startposition {
     background-color: #6a581d;
     color: #fff;
@@ -398,7 +409,8 @@
     &.cell-player,
     &.cell-enemy,
     &.cell-obstacle,
-    &.cell-winposition {
+    &.cell-winposition,
+    &.cell-enemygoal {
       box-shadow: inset 0 0 0 2px #ffc107;
     }
 
@@ -420,6 +432,11 @@
     &.cell-winposition {
       background: #8a7200;
       border: 2px solid #6b5900;
+    }
+
+    &.cell-enemygoal {
+      background: #a71d2a;
+      border: 2px solid #7a1520;
     }
   }
 }

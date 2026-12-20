@@ -128,7 +128,7 @@
           placeholder="Enter level description">
       </div>
       <div class="property-group">
-        <label for="winX">Win position X</label>
+        <label for="winX">{{ (levelType$ | async) == LevelType.Defend ? 'Enemy goal X (lose position)' : 'Win position X' }}</label>
         <input 
           id="winX"
           type="number" 
@@ -138,7 +138,7 @@
       </div>
       
       <div class="property-group">
-        <label for="winY">Win position Y</label>
+        <label for="winY">{{ (levelType$ | async) == LevelType.Defend ? 'Enemy goal Y (lose position)' : 'Win position Y' }}</label>
         <input 
           id="winY"
           type="number" 
