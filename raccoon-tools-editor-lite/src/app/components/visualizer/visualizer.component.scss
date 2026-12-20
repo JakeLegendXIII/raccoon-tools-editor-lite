@@ -382,10 +382,6 @@
     background-color: #dc3545;
     color: white;
     border: 2px solid #a71d2a;
-
-    .cell-coordinates {
-      color: #f8d7da;
-    }
   }
 
   &.cell-startposition {
@@ -432,11 +428,6 @@
     &.cell-winposition {
       background: #8a7200;
       border: 2px solid #6b5900;
-    }
-
-    &.cell-enemygoal {
-      background: #a71d2a;
-      border: 2px solid #7a1520;
     }
   }
 }
