@@ -99,6 +99,20 @@ describe('ObstacleCardComponent', () => {
     }));
   });
 
+  it('defaults Wall obstacles to 4 health when type changes', () => {
+    component.toggleEdit();
+    component.editableObstacle.ObstacleType = ObstacleType.Wall;
+
+    component.onObstacleTypeChange();
+
+    expect(component.editableObstacle).toEqual(expect.objectContaining({
+      Health: 4,
+      IsWalkable: false,
+      IsDestructible: true,
+      IsInteractive: false
+    }));
+  });
+
   it('applies type defaults to legacy data with undefined flags', () => {
     component.obstacle = createObstacle({
       ObstacleType: ObstacleType.Rock,
