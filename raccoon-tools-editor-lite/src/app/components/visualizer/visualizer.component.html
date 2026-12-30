@@ -66,10 +66,10 @@
             <span class="legend-color cell-obstacle"></span>
             <span>Obstacles</span>
           </div>
-          @if (level.LevelType === LevelType.Escape) {
+          @if (usesWinPosition(level.LevelType)) {
             <div class="legend-item">
-              <span class="legend-color cell-winposition"></span>
-              <span>Win position</span>
+              <span class="legend-color" [ngClass]="isDefendLevel() ? 'cell-enemygoal' : 'cell-winposition'"></span>
+              <span>{{ isDefendLevel() ? 'Enemy goal (lose position)' : 'Win position' }}</span>
             </div>
           }
           <div class="legend-item">
@@ -113,7 +113,8 @@
                      'cell-player': cell.player,
                      'cell-enemy': cell.enemy,
                      'cell-obstacle': cell.obstacle,
-                     'cell-winposition': cell.winPosition,
+                     'cell-winposition': cell.winPosition && !isDefendLevel(),
+                     'cell-enemygoal': cell.winPosition && isDefendLevel(),
                      'cell-startposition': cell.startPosition,
                      'cell-empty': !cell.player && !cell.enemy && !cell.obstacle && !cell.winPosition && !cell.startPosition,
                      'drag-over': isDragOver(cell) && canDropOnCell(cell),

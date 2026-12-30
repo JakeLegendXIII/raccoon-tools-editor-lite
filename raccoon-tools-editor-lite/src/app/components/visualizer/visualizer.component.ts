@@ -118,14 +118,26 @@ export class VisualizerComponent implements OnInit {
       });
     }
 
-    if (level.LevelType === LevelType.Escape) {
-      // Place win position for Escape levels
+    if (this.usesWinPosition(level.LevelType)) {
+      // Escape: player goal. Defend: enemy goal (acts as a lose position for the player).
       const winX = level.WinPosition.X;
       const winY = level.WinPosition.Y;
       if (this.isValidPosition(winX, winY, width, height)) {
         this.gridCells[winY][winX].winPosition = level.WinPosition;        
       }
     }
+  }
+
+  usesWinPosition(levelType: number | undefined): boolean {
+    return levelType === LevelType.Escape || levelType === LevelType.Defend;
+  }
+
+  isDefendLevel(): boolean {
+    return this.level?.LevelType === LevelType.Defend;
+  }
+
+  getWinPositionLabel(): string {
+    return this.isDefendLevel() ? 'Enemy Goal' : 'Win Position';
   }
 
   private isValidPosition(x: number, y: number, width: number, height: number): boolean {
@@ -143,7 +155,7 @@ export class VisualizerComponent implements OnInit {
       return `O${cell.obstacle.ID}\nT: ${this.getObstacleTypeName(cell.obstacle.ObstacleType)}`;
     }
     if (cell.winPosition) {
-      return 'Win Position';
+      return this.getWinPositionLabel();
     }
     if (cell.startPosition && !cell.player && !cell.enemy && !cell.obstacle && !cell.winPosition) {
       return 'Start';
@@ -207,7 +219,7 @@ export class VisualizerComponent implements OnInit {
         sourceX: cell.x,
         sourceY: cell.y
       };
-      this.dragMessage = `Dragging Win Position from (${cell.x}, ${cell.y})`;
+      this.dragMessage = `Dragging ${this.getWinPositionLabel()} from (${cell.x}, ${cell.y})`;
     } else if (cell.startPosition && cell.startPositionIndex !== undefined) {
       // Only drag start position if no other entity is on top
       const startPos = this.level?.StartPositionsList[cell.startPositionIndex];
@@ -293,7 +305,7 @@ export class VisualizerComponent implements OnInit {
       updatedWinPosition.X = targetCell.x;
       updatedWinPosition.Y = targetCell.y;
       this.store.dispatch(updateWinPosition({ winPosition: updatedWinPosition }));
-      this.dragMessage = `Win Position moved to (${targetCell.x}, ${targetCell.y})`;
+      this.dragMessage = `${this.getWinPositionLabel()} moved to (${targetCell.x}, ${targetCell.y})`;
     } else if (this.dragData.type === 'startPosition' && this.dragData.startPositionIndex !== undefined) {
       const updatedStartPosition = { ...this.dragData.data as LevelPoint };
       updatedStartPosition.X = targetCell.x;
@@ -335,8 +347,8 @@ export class VisualizerComponent implements OnInit {
   canDropOnCell(cell: GridCell): boolean {
     if (!this.dragData) return false;
     
-    if (this.level?.LevelType === LevelType.Escape && cell.winPosition) {
-      return false; // Cannot drop on win position in Escape levels
+    if (this.usesWinPosition(this.level?.LevelType) && cell.winPosition && this.dragData.type !== 'winPosition') {
+      return false; // Cannot drop on the win/enemy goal position
     }
     
     // Start positions can be dropped anywhere

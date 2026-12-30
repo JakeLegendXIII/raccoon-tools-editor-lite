@@ -86,6 +86,7 @@ describe('LevelHeaderComponent', () => {
       { name: 'Deathmatch', value: LevelType.Deathmatch },
       { name: 'Survive', value: LevelType.Survive },
       { name: 'Escape', value: LevelType.Escape },
+      { name: 'Defend', value: LevelType.Defend },
       { name: 'Boss', value: LevelType.Boss }
     ]);
     expect(component.biomeTypeOptions).toEqual([
@@ -135,6 +136,24 @@ describe('LevelHeaderComponent', () => {
 
     expect(dispatch).toHaveBeenNthCalledWith(1, updateWinPosition({ winPosition: { X: 7, Y: 5 } }));
     expect(dispatch).toHaveBeenNthCalledWith(2, updateWinPosition({ winPosition: { X: 4, Y: 9 } }));
+  });
+
+  it('labels the win position as the enemy goal for Defend levels', () => {
+    const getLabel = (id: string): string =>
+      fixture.nativeElement.querySelector(`label[for="${id}"]`).textContent.trim();
+
+    expect(getLabel('winX')).toBe('Win position X');
+
+    store.setState({
+      level: {
+        loadedLevels: [createLevel({ LevelType: LevelType.Defend }), secondLevel],
+        selectedLevelIndex: 0
+      }
+    });
+    fixture.detectChanges();
+
+    expect(getLabel('winX')).toBe('Enemy goal X (lose position)');
+    expect(getLabel('winY')).toBe('Enemy goal Y (lose position)');
   });
 
   it('converts numeric input events before dispatching updates', () => {

@@ -132,7 +132,7 @@ export class ObstacleCardComponent {
         target.IsWalkable = false;
         target.IsDestructible = true;
         target.IsInteractive = false;
-        target.Health = 3;
+        target.Health = 4;
         break;
       case ObstacleType.Tree:
         target.IsWalkable = false;
